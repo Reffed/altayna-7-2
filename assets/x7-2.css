@@ -1,0 +1,110 @@
+/* 7.2 «Золотая осень» — Акташ и Чуйский хребет: охра, ржавчина, тёплое золото, бумажная фактура.
+   Ночь — «вечер на тракте» (Чуйский тракт в закатном свете). Фото только свои */
+:root, .hero, .footer {
+  --head: 'Playfair Display', Georgia, serif; --body: 'Golos Text', system-ui, sans-serif;
+  --night: #1A110C; --night-2: #251812; --night-3: #2F1F17;
+  --gold: #E8A04A; --gold-soft: #F7E6CF; --moon: #FFF1DC;
+  --ink: #D9C4AE; --ink-dim: #A48D78; --line: rgba(255,230,200,.13);
+  --glass: rgba(255,230,200,.06); --glass-h: rgba(255,230,200,.13);
+  --btn: #E8A04A; --btn-fg: #1A110C; --btn-h: #FFF1DC; --btn-h-fg: #1A110C; --btn-glow: rgba(232,160,74,.45);
+  --hdr: rgba(26,17,12,.88);
+  --lines-bg: #251812; --berries-bg: radial-gradient(70% 90% at 50% 100%, #3E2614 0%, #1A110C 70%);
+  --soon-bg: linear-gradient(135deg, #34182A, #221418); --soon-h: #F2B8D0;
+  --buy-bg: linear-gradient(120deg, #2E1C10, #251812 60%, #321C22);
+  --award: rgba(232,160,74,.12); --note: rgba(232,160,74,.1);
+  --map-1: #2E1F15; --map-2: #291B12; --map-3: #231710; --map-edge: #4A3424; --map-peak: #5C4029; --map-town: #A48D78;
+  --dust: #FFC877;
+}
+:root { --page: #1A110C; }
+html.day body, html.day .tone-light {
+  --night: #F5ECDD; --night-2: #FFF9EF; --night-3: #EFE2CC;
+  --gold: #B0601F; --gold-soft: #3A2413; --moon: #3A2413;
+  --ink: #5A4636; --ink-dim: #8A7360; --line: rgba(58,36,19,.14);
+  --glass: #FFF9EF; --glass-h: #F3E4CB;
+  --btn: #7A3416; --btn-fg: #FFF3E2; --btn-h: #D98E2B; --btn-h-fg: #2A160A; --btn-glow: rgba(217,142,43,.5);
+  --hdr: rgba(245,236,221,.92);
+  --lines-bg: linear-gradient(180deg, #EFDDBF, #F5ECDD);
+  --berries-bg: radial-gradient(70% 90% at 50% 100%, #F8DDAF 0%, #F5ECDD 70%);
+  --soon-bg: linear-gradient(135deg, #F6E0D6, #F2E5EE); --soon-h: #9A3A5A;
+  --buy-bg: linear-gradient(120deg, #F0DCBC, #F6E9D8 60%, #F2DCCF);
+  --award: #FAE5BF; --note: #FAE5BF;
+  --shadow: 0 30px 60px -30px rgba(90,50,20,.4);
+  --map-1: #F1E6CC; --map-2: #EBDDBF; --map-3: #E4D3B3; --map-edge: #D4BE98; --map-peak: #C4A87C; --map-town: #6E5640;
+  --dust: #D98E2B;
+}
+html.day body { --page: #F5ECDD; }
+
+/* бумажная фактура поверх всей страницы */
+body::after { content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html.night body::after { mix-blend-mode: screen; opacity: .04; }
+
+h1, h2, h3 { font-weight: 500; letter-spacing: -.01em; }
+h1 { font-style: italic; }
+h2 em, .head-row h2 { font-style: normal; }
+.eyebrow { letter-spacing: .24em; }
+.eyebrow::before { width: 14px; height: 14px; border-radius: 0 80% 0 80%; background: currentColor; transform: rotate(-20deg); opacity: .85; }
+
+/* первый экран: день — Акташ, ночь — Чуйский тракт на закате */
+html.day .hero .bg { background-image: url(../img/photo/aktash-autumn.webp); background-position: center 62%; filter: saturate(1.12) sepia(.08); }
+html.day .hero .bg::after { background: linear-gradient(180deg, rgba(40,22,8,.55) 0%, rgba(40,22,8,.15) 40%, rgba(60,30,8,.25) 70%, var(--page) 100%); }
+html.night .hero .bg { background-image: url(../img/photo/chuya-road.webp); background-position: center 65%; filter: brightness(.8) saturate(1.1); }
+html.night .hero .bg::after { background: linear-gradient(180deg, rgba(20,10,6,.75) 0%, rgba(20,10,6,.2) 40%, rgba(26,17,12,.35) 70%, var(--page) 100%); }
+@media (max-aspect-ratio: 4/5) {
+  html.day .hero .bg { background-image: url(../img/photo/aktash-pass.webp); background-position: center 70%; }
+  html.night .hero .bg { background-image: url(../img/photo/chuya-road.webp); background-position: 50% 60%; }
+}
+.aurora { display: none; }
+html.night #stars { opacity: .45; }
+html.night .moon { background: radial-gradient(circle at 38% 35%, #FFF7E6, #FBD9A6 55%, #E8A04A); box-shadow: 0 0 60px 20px rgba(251,200,140,.35), 0 0 160px 60px rgba(232,160,74,.15); top: 14%; }
+html.day .moon { background: radial-gradient(circle at 45% 42%, #FFFDF0 0%, #FFE6A8 45%, #F5B455 80%); }
+html.day .clouds i { background: rgba(255,250,240,.7); }
+.hero .eyebrow, .rotator, html.day .hero .eyebrow, html.day .rotator { color: #FFD58A; }
+.rotator { border-bottom-color: rgba(255,213,138,.55); }
+.hero h1 { color: #FFF6E8; }
+html.day .hero .btn:not(.ghost), .hero .btn:not(.ghost) { background: #E8A04A; color: #1A110C; }
+html.day .hero .btn:not(.ghost):hover { background: #FFF1DC; }
+
+/* плавные холмы вместо острых гор */
+.hero .front svg path:first-child { fill: #C9873E; opacity: .35; }
+html.night .hero .front svg path:first-child { fill: #4A2A16; opacity: .6; }
+
+/* падающие листья лиственницы */
+.x72-leaves { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.x72-leaves i { position: absolute; top: -30px; width: 12px; height: 12px; border-radius: 0 80% 0 80%;
+  background: linear-gradient(135deg, #FFD06A, #E0882C); opacity: .85; animation: x72-fall linear infinite; }
+.x72-leaves i:nth-child(3n) { background: linear-gradient(135deg, #F2B54A, #B4582A); width: 9px; height: 9px; }
+.x72-leaves i:nth-child(4n) { width: 15px; height: 10px; }
+@keyframes x72-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 0; }
+  10% { opacity: .9; }
+  50% { transform: translate3d(60px, 50vh, 0) rotate(240deg); }
+  100% { transform: translate3d(-30px, 105vh, 0) rotate(520deg); opacity: .2; }
+}
+
+/* карточки — «ремесленные»: прямее углы, тонкая рамка */
+.card, .key, .level, .place-card, .map, .panel, .line-photo, .post .cover { border-radius: 12px; }
+.lines, .soon, .buy { border-radius: 18px; }
+.btn, .pill, .tab, .chip, .car-btn, input, select { border-radius: 10px; }
+.card { border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-3px) rotate(-.4deg); }
+html.day .card { box-shadow: 0 14px 30px -24px rgba(90,50,20,.55); }
+.key { border-left: 3px solid var(--gold); }
+.level.l3, .bonus-card { background: linear-gradient(135deg, #7A3416, #3A2413 75%); color: #F3DCC0; }
+.level.l3 h3 { color: #FFF1DC; } .level.l3 .pct { color: #FFC877; }
+.level .pct { font-style: italic; }
+
+/* панорама: день — облака над Чуйским хребтом, ночь — хребет в сумерках */
+html.day .panorama .pbg { background-image: url(../img/photo/chuya-clouds.webp); filter: sepia(.12) saturate(1.05); }
+html.night .panorama .pbg { background-image: url(../img/photo/ridge-clear.webp); filter: brightness(.5) sepia(.45) saturate(1.2); }
+.panorama .pbg::after { background: linear-gradient(180deg, var(--page) 0%, rgba(40,22,8,.3) 26%, rgba(40,22,8,.45) 74%, var(--page) 100%); }
+.panorama blockquote { color: #FFF6E8; }
+.panorama cite { color: #FFD58A; }
+
+/* подвал: холмы */
+.footer { background: #2A1A10; color: #C9B39C; }
+.footer::before { filter: none; height: 50px; top: -49px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 50' preserveAspectRatio='none'%3E%3Cpath d='M0 50 L0 30 C 200 0 380 10 560 26 C 760 44 900 4 1100 14 C 1260 22 1350 34 1440 24 L1440 50Z' fill='%232A1A10'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
+
+@media (prefers-reduced-motion: reduce) { .x72-leaves { display: none; } }
+.shot .x72-leaves { display: none; }
